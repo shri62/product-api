@@ -26,4 +26,18 @@ router.post('/', async (req, res) => {
   }
 });
 
+// READ one product by id
+router.get('/:id', async (req, res) => {
+  try {
+    const product = await Product.findById(req.params.id);
+    if (!product) {
+      return res.status(404).json({ message: 'Product not found' });
+    }
+    res.json(product);
+  } catch (error) {
+    handleError(res, error);
+  }
+});
+
+
 module.exports = router;
